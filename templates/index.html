@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Recommender System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #0d0d0d;
+            font-family: "Poppins", sans-serif;
+        }
+
+        nav {
+            padding: 10px 30px;
+        }
+
+        .navbar-brand {
+            font-size: 26px;
+            font-weight: 600;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin-left: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #d9ffe5 !important;
+        }
+
+        h1 {
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 25px;
+        }
+
+        /* Card Styling */
+        .book-card {
+            background-color: #1a1a1a;
+            border: none;
+            border-radius: 18px;
+            padding: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 255, 140, 0.25);
+        }
+
+        .book-img {
+            border-radius: 12px;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .info-text {
+            color: #cfcfcf;
+            font-size: 14px;
+            margin: 3px 0;
+        }
+
+        .book-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg" style="background-color: #00a65a;">
+        <a class="navbar-brand" href="/">My Book Recommender</a>
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/recommend">Recommend</a></li>
+                <li class="nav-item"><a class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container">
+        <h1 class="text-white text-center">Top 50 Books</h1>
+
+        <div class="row g-4">
+            {% for i in range(book_name|length) %}
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="book-card">
+                    <img src="{{ image[i] }}" class="book-img" alt="Book Image">
+                    <p class="book-title">{{ book_name[i] }}</p>
+                    <p class="info-text">Author: {{ author[i] }}</p>
+                    <p class="info-text">Votes: {{ votes[i] }}</p>
+                    <p class="info-text">Rating: {{ rating[i] }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
